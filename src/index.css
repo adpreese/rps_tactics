@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #eef3fa;
+  --border-subtle: #cdd9eb;
+  --text-primary: #0f172a;
+  --text-muted: #5b6b85;
+  --player-strong: #2450d8;
+  --player-soft: #dbe7ff;
+  --enemy-strong: #df2f5b;
+  --enemy-soft: #ffe2ea;
+  --accent-strong: #d18811;
+  --accent-soft: #ffecc8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Sora, Manrope, "Avenir Next", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.rps-unit-glyph-shell {
+  display: inline-flex;
+  height: 66%;
+  width: 66%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(232, 238, 249, 0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 7px -5px rgba(15, 23, 42, 0.65);
+}
+
+.rps-unit-glyph {
+  height: 68%;
+  width: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.25));
+}
+
+.rps-fight-cell {
+  border-width: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 10px 16px -12px rgba(15, 23, 42, 0.55);
+}
+
+.rps-fight-cell--draw {
+  border-color: #f59e0b;
+  background-image:
+    radial-gradient(circle at 28% 30%, rgba(255, 247, 212, 0.96), rgba(255, 216, 107, 0.74)),
+    repeating-linear-gradient(
+      -18deg,
+      rgba(255, 191, 36, 0.12) 0,
+      rgba(255, 191, 36, 0.12) 5px,
+      rgba(255, 191, 36, 0.24) 5px,
+      rgba(255, 191, 36, 0.24) 10px
+    );
+}
+
+.rps-fight-cell--win {
+  border-color: #22c55e;
+  background-image:
+    radial-gradient(circle at 30% 18%, rgba(231, 255, 238, 0.96), rgba(144, 246, 176, 0.82)),
+    linear-gradient(155deg, rgba(34, 197, 94, 0.32), rgba(16, 185, 129, 0.18));
+}
+
+.rps-fight-cell--loss {
+  border-color: #ef4444;
+  background-image:
+    radial-gradient(circle at 30% 18%, rgba(255, 238, 238, 0.98), rgba(255, 162, 162, 0.82)),
+    linear-gradient(155deg, rgba(239, 68, 68, 0.28), rgba(220, 38, 38, 0.2));
+}
+
+.rps-fight-unit {
+  border-width: 2px;
+  animation: rps-fight-pop 330ms cubic-bezier(0.18, 0.84, 0.35, 1.18);
+}
+
+.rps-fight-unit--win {
+  border-color: #14532d;
+  background: linear-gradient(145deg, #4ade80, #22c55e);
+  box-shadow:
+    0 10px 18px -10px rgba(21, 128, 61, 0.88),
+    0 0 0 2px rgba(255, 255, 255, 0.52);
+}
+
+.rps-fight-unit--loss {
+  border-color: #7f1d1d;
+  background: linear-gradient(145deg, #fb7185, #ef4444);
+  box-shadow:
+    0 10px 18px -10px rgba(185, 28, 28, 0.88),
+    0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.rps-draw-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: rps-draw-burst 880ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rps-fight-pop {
+  0% {
+    transform: scale(0.68) rotate(-9deg);
+  }
+
+  55% {
+    transform: scale(1.17) rotate(7deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes rps-draw-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.52);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -68%) scale(1.24);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -74%) scale(1.08);
+  }
+
+  80% {
+    opacity: 0.84;
+    transform: translate(-50%, -82%) scale(1.02);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -96%) scale(0.92);
+  }
+}
