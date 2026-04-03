@@ -17,9 +17,9 @@ export interface RpsBoardProps {
 type CombatTone = 'draw' | 'win' | 'loss';
 
 const unitIconPath: Record<UnitType, string> = {
-  Rock: '/rock-svgrepo-com.svg',
-  Paper: '/paper-svgrepo-com.svg',
-  Scissors: '/scissor-svgrepo-com.svg',
+  Rock: `${import.meta.env.BASE_URL}rock-svgrepo-com.svg`,
+  Paper: `${import.meta.env.BASE_URL}paper-svgrepo-com.svg`,
+  Scissors: `${import.meta.env.BASE_URL}scissor-svgrepo-com.svg`,
 };
 
 const getCellBackground = (col: number): string => {
