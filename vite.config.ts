@@ -9,7 +9,7 @@ export default defineConfig({
   // For GitHub Pages deployment
   // Change to '/repo-name/' if deploying to a project page (username.github.io/repo-name)
   // Keep as '/' if deploying to a user/organization page (username.github.io)
-  base: '/',
+  base: '/rps_tactics/dist/',
 
   build: {
     // Target modern browsers
